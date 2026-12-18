@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wechat-article-fetcher"
+version = "2.0.0"
+description = "Zero-dependency CLI and AI Agent Skill for archiving WeChat official account articles as clean Markdown."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "qingnanxilove-cyber" },
+]
+keywords = [
+    "wechat",
+    "mp.weixin.qq.com",
+    "markdown",
+    "archiver",
+    "cli",
+    "agent-skill",
+    "article-fetcher",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Text Processing :: Markup :: Markdown",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/qingnanxilove-cyber/wechat-article-fetcher"
+Repository = "https://github.com/qingnanxilove-cyber/wechat-article-fetcher"
+Issues = "https://github.com/qingnanxilove-cyber/wechat-article-fetcher/issues"
+Changelog = "https://github.com/qingnanxilove-cyber/wechat-article-fetcher/blob/main/CHANGELOG.md"
+
+[project.scripts]
+wechat-article = "fetch_wechat_article:main"
+
+[tool.setuptools]
+py-modules = ["fetch_wechat_article"]
+
+[tool.setuptools.package-dir]
+"" = "scripts"

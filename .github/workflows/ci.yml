@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ['3.9', '3.11', '3.13']
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Compile check
+        run: python3 -m py_compile scripts/fetch_wechat_article.py tests/run_tests.py
+
+      - name: Offline regression tests (UTC)
+        run: TZ=UTC python3 tests/run_tests.py
+
+      - name: Offline regression tests (Asia/Shanghai)
+        run: TZ=Asia/Shanghai python3 tests/run_tests.py
+
+      - name: CLI version smoke test
+        run: python3 scripts/fetch_wechat_article.py --version

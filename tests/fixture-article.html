@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta property="og:title" content="夹具：排版元素全覆盖">
+<meta property="og:description" content="用于验证 Markdown 转换器对微信常见排版的处理">
+<script>
+  var msg_title = '夹具：排版元素全覆盖';
+  var msg_desc = htmlDecode("用于验证 Markdown 转换器");
+  var nickname = htmlDecode("测试公众号");
+  var ct = "1791504000";
+  var msg_cdn_url = "https://mmbiz.qpic.cn/cover/0?wx_fmt=jpeg";
+</script>
+</head>
+<body>
+<div class="rich_media_content js_underline_content" id="js_content" style="visibility:hidden;">
+
+  <section style="margin:0;"><section style="padding:0;"><p style="line-height:2;"><span leaf="">第一段纯文本，包含 &amp; 转义、</span><strong>加粗</strong><span leaf=""> 和 </span><em>斜体</em><span leaf="">，还有 &nbsp;不换行空格。</span></p></section></section>
+
+  <p>第二段里有一个 <a href="https://example.com/a?x=1&amp;y=2">外部链接</a> 和一个 <code>inline_code()</code>。</p>
+
+  <a href="">空链接不该变成 markdown</a>
+
+  <h2><span leaf="">二级标题</span></h2>
+  <h3><span leaf="">三级标题</span></h3>
+
+  <p><img class="rich_pages wxw-img" data-src="https://mmbiz.qpic.cn/mmbiz_png/aaa/640?wx_fmt=png&amp;from=appmsg" data-type="png" src="data:image/svg+xml;charset=utf8,%3Csvg%3E%3C/svg%3E"></p>
+
+  <p><img src="https://mmbiz.qpic.cn/mmbiz_jpg/bbb/640?wx_fmt=jpeg"></p>
+
+  <p><img src="https://mmbiz.qpic.cn/mmbiz_png/ccc/640?wx_fmt=png" alt=" 示意图 "></p>
+
+  <ul class="list-paddingleft-1">
+    <li><section><span leaf="">无序项一</span></section></li>
+    <li><section><span leaf="">无序项二</span></section></li>
+  </ul>
+
+  <ol class="list-paddingleft-2">
+    <li><section><span leaf="">有序项一</span></section></li>
+    <li><section><span leaf="">有序项二</span></section></li>
+  </ol>
+
+  <blockquote><p>这是一段引用。</p><p>引用第二行。</p></blockquote>
+
+  <table>
+    <thead><tr><th>企业情况</th><th>推荐路线</th></tr></thead>
+    <tbody>
+      <tr><td>文档问答为主</td><td>RAG</td></tr>
+      <tr><td>AI 需要调用业务 API</td><td>Agent + Tool</td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <tbody>
+      <tr><td><p>第一行</p><p>第二行</p></td><td>单元格二</td></tr>
+    </tbody>
+  </table>
+
+  <pre><code>def hello():
+    return "world"
+</code></pre>
+
+  <pre><code class="language-python">```
+print("fence")
+```</code></pre>
+
+  <p>强调清理：<strong></strong><strong>  加粗  </strong>结束。</p>
+
+  <p>分隔线之前。</p>
+  <hr>
+  <p>分隔线之后，带 <br>手动换行。</p>
+
+  <div style="wrapper">
+    <p>div 包裹的段落一</p>
+    <p>div 包裹的段落二</p>
+  </div>
+
+  <section><div><section><span leaf="">只由嵌套容器包裹的文本</span></section></div></section>
+
+  <mpvoice voice_encode_fileid="abc" name="语音标题"></mpvoice>
+  <iframe class="video_iframe" data-src="https://v.qq.com/iframe/player.html?vid=xyz"></iframe>
+  <mp-common-profile data-title="某公众号"></mp-common-profile>
+
+  <p><span style="font-size:14px;">小字</span><span style="color:#ff0000;">红字</span></p>
+
+  <p>&lt;script&gt;不该被当成标签&lt;/script&gt;</p>
+
+</div>
+</body>
+</html>
